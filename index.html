@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archana K | Portfolio</title>
+    <!-- Google Fonts: Outfit (modern, geometric) and Fira Code (monospace for tags) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Outfit:wght@300;400;600;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Mouse spotlight follow element -->
+    <div class="mouse-glow" id="mouseGlow"></div>
+
+    <!-- Decorative Tech Code Elements -->
+    <div class="code-deco deco-1">class Portfolio { }</div>
+    <div class="code-deco deco-2">public static void main</div>
+    <div class="code-deco deco-3">System.out.println("Hello");</div>
+    <div class="code-deco deco-4">String name = "Archana";</div>
+    <div class="code-deco deco-5">{ Java }</div>
+    <div class="code-deco deco-6">&lt;div&gt;&lt;/div&gt;</div>
+    <div class="code-deco deco-7">@Override</div>
+
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <nav class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-tag">&lt;</span>
+                Archana K
+                <span class="logo-tag">/&gt;</span>
+            </a>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button class="mobile-nav-toggle" aria-label="Toggle Menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <!-- Three-line Menu Toggle -->
+            <div class="menu-dropdown-container">
+                <button class="menu-toggle-btn" onclick="toggleMenu()" aria-label="Menu">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                        <line x1="4" y1="6" x2="20" y2="6"/>
+                        <line x1="4" y1="12" x2="20" y2="12"/>
+                        <line x1="4" y1="18" x2="20" y2="18"/>
+                    </svg>
+                </button>
+                <div class="dropdown-menu" id="dropdownMenu">
+                    <a href="#hero" class="dropdown-item" onclick="closeDropdown()">Home</a>
+                    <a href="#about" class="dropdown-item" onclick="closeDropdown()">About</a>
+                    <a href="#education" class="dropdown-item" onclick="closeDropdown()">Education</a>
+                    <a href="#certificates" class="dropdown-item" onclick="closeDropdown()">Certificates</a>
+                    <a href="#skills" class="dropdown-item" onclick="closeDropdown()">Skills</a>
+                    <a href="#projects" class="dropdown-item" onclick="closeDropdown()">Projects</a>
+                    <a href="#contact" class="dropdown-item" onclick="closeDropdown()">Contact</a>
+                </div>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#education" class="nav-link">Education</a></li>
+                <li><a href="#certificates" class="nav-link">Certificates</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="hero-content">
+                <div class="hero-text reveal">
+                    <span class="welcome-tag">Welcome to my space</span>
+                    <h1>Hello, I'm <span class="text-gradient">Archana K</span></h1>
+                    <h2 class="typing-container">
+                        Aspiring <span class="typing-text">Java Developer</span>
+                    </h2>
+                    <p class="hero-bio">
+                        A Computer Science student passionate about Java, Web Development, and Problem Solving. I enjoy
+                        building software solutions that are efficient, scalable, and visually compelling.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#contact" class="btn btn-primary">Get In Touch</a>
+                        <a href="#projects" class="btn btn-secondary">View My Work</a>
+                    </div>
+                </div>
+
+                <div class="hero-image-container reveal">
+                    <div class="image-wrapper">
+                        <div class="glowing-border"></div>
+                        <div class="profile-placeholder">AK</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scroll-indicator">
+                <div class="mouse">
+                    <div class="wheel"></div>
+                </div>
+                <span>Scroll Down</span>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section scroll-section reveal">
+            <div class="section-header">
+                <h2>About Me</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>
+                        I am a Computer Science Engineering student and aspiring Full Stack Developer with a passion for building scalable, user-centric web applications. My interests lie in Java, React.js, Node.js, and modern software development practices. I enjoy solving real-world problems through clean, efficient, and maintainable code.
+
+Through my Full Stack Development internship and personal projects, I have gained practical experience in developing responsive web applications, integrating REST APIs, working with databases, and using Git for version control. I am committed to continuous learning and enjoy exploring emerging technologies that help me grow as a developer.
+
+I am currently seeking opportunities as a Full Stack Developer or Java Developer, where I can apply my technical skills, collaborate with experienced teams, and contribute to building innovative software solutions while advancing my career.
+                    </p>
+                    <p>
+                        I love bridging the gap between robust backend systems (using <strong>Java</strong> and
+                        <strong>SQL</strong>) and smooth, interactive frontend interfaces. I am continuously exploring
+                        new technologies to grow as a full-stack developer.
+                    </p>
+
+                    <div class="quick-facts">
+                        <div class="fact-card">
+                            <span class="fact-icon">🎓</span>
+                            <h4>Education</h4>
+                            <p>Computer Science</p>
+                        </div>
+                        <div class="fact-card">
+                            <span class="fact-icon">💻</span>
+                            <h4>Interests</h4>
+                            <p>Java, Web Dev, DSA</p>
+                        </div>
+                        <div class="fact-card">
+                            <span class="fact-icon">🚀</span>
+                            <h4>Goal</h4>
+                            <p>Full-Stack Developer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-stats-card">
+                    <h3>Focus & Philosophy</h3>
+                    <ul class="stats-list">
+                        <li>
+                            <span class="stat-bullet"></span>
+                            <div>
+                                <strong>Clean Code:</strong> Writing readable, maintainable, and modular code is my
+                                priority.
+                            </div>
+                        </li>
+                        <li>
+                            <span class="stat-bullet"></span>
+                            <div>
+                                <strong>Problem Solving:</strong> Love tackling complex algorithmic puzzles and
+                                optimizing code.
+                            </div>
+                        </li>
+                        <li>
+                            <span class="stat-bullet"></span>
+                            <div>
+                                <strong>Continuous Learning:</strong> Staying up-to-date with Java ecosystems and modern
+                                frameworks.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="education-section scroll-section reveal">
+            <div class="section-header">
+                <h2>Education</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="education-grid">
+                <div class="education-card">
+                    <div class="education-icon">🎓</div>
+                    <h3>Bachelor of Engineering in Computer Science and Engineering</h3>
+                    <p class="education-institution">HKE'S Society Sir M. Visvesvaraya College of Engineering, Raichur.</p>
+                    <p class="education-year">2022 - 2026</p>
+                    <p class="education-description">Pursuing Computer Science with focus on Software Engineering, Data Structures, and Web Development.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certificate Section -->
+        <section id="certificates" class="certificates-section scroll-section reveal">
+            <div class="section-header">
+                <h2>Certificates</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="certificates-grid">
+                <div class="certificate-card" onclick="openCertificateModal('fullstack-internship')">
+                    <div class="certificate-icon">📜</div>
+                    <h3>Full Stack Software Development Internship</h3>
+                    <p class="certificate-issuer">AiRobossoft</p>
+                    <p class="certificate-duration">Feb 2, 2026 - May 9, 2026 (90 days)</p>
+                    <span class="certificate-view-btn">View Certificate</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section — 3D Cover Carousel -->
+        <section id="skills" class="skills-section scroll-section reveal">
+            <div class="section-header">
+                <h2>My Technical Skills</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="cflow-wrapper">
+                <!-- Left arrow -->
+                <button class="cflow-btn cflow-btn--prev" id="cfPrev" aria-label="Previous">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6" />
+                    </svg>
+                </button>
+
+                <!-- Track: all cards live here, JS moves them -->
+                <div class="cflow-track" id="cfTrack">
+
+                    <div class="cflow-card">
+                        <div class="cflow-card-inner">
+                            <div class="cflow-icon">
+                                <!-- Java -->
+                                <svg viewBox="0 0 24 24" width="54" height="54" fill="currentColor">
+                                    <path
+                                        d="M8.851 18.56s-.917.534.653.714c1.902.218 2.874.187 4.969-.211 0 0 .552.346 1.321.646-4.699 2.013-10.633-.118-6.943-1.149M8.276 15.933s-1.028.761.542.924c2.032.209 3.636.227 6.413-.308 0 0 .384.389.987.602-5.679 1.661-12.007.13-7.942-1.218M13.116 11.475c1.158 1.333-.304 2.533-.304 2.533s2.939-1.518 1.589-3.418c-1.261-1.772-2.228-2.652 3.007-5.688 0-.001-8.216 2.051-4.292 6.573M19.33 20.504s.679.559-.747.991c-2.712.822-11.288 1.069-13.669.033-.856-.373.75-.89 1.254-.998.527-.114.828-.093.828-.093-.953-.671-6.156 1.317-2.643 1.887 9.58 1.553 17.462-.7 14.977-1.82M9.292 13.21s-4.362 1.036-1.544 1.412c1.189.159 3.561.123 5.774-.062 1.806-.152 3.618-.477 3.618-.477s-.637.272-1.098.587c-4.429 1.165-12.981.623-10.522-.568 2.082-1.006 3.772-.892 3.772-.892M17.116 17.584c4.503-2.34 2.421-4.589.968-4.285-.355.074-.515.138-.515.138s.132-.207.385-.297c2.875-1.011 5.086 2.981-.928 4.562 0-.001.07-.062.09-.118M14.401 0s2.494 2.494-2.365 6.33c-3.896 3.077-.889 4.832-.001 6.836-2.274-2.053-3.943-3.858-2.824-5.539 1.644-2.469 6.197-3.665 5.19-7.627M9.734 23.924c4.322.277 10.959-.153 11.116-2.19 0 0-.302.775-3.572 1.391-3.688.694-8.239.613-10.937.168 0-.001.553.457 3.393.631" />
+                                </svg>
+                            </div>
+                            <div class="cflow-badge">Backend</div>
+                            <h3>Java</h3>
+                            <p>Core Java · OOPs · Exception Handling · Collections Framework</p>
+                            <div class="cflow-details">
+                                <p>Proficient in object-oriented programming, multithreading, and building robust backend applications. Experienced with Spring Boot framework and Java 8+ features including streams and lambdas.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cflow-card">
+                        <div class="cflow-card-inner">
+                            <div class="cflow-icon">
+                                <!-- HTML5 -->
+                                <svg viewBox="0 0 24 24" width="54" height="54" fill="currentColor">
+                                    <path
+                                        d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z" />
+                                </svg>
+                            </div>
+                            <div class="cflow-badge">Frontend</div>
+                            <h3>HTML5</h3>
+                            <p>Semantic Markup · Accessibility · SEO · Form Design</p>
+                            <div class="cflow-details">
+                                <p>Creating accessible, SEO-friendly web pages with semantic HTML5 elements. Expert in form design, meta tags optimization, and building structured document outlines.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cflow-card">
+                        <div class="cflow-card-inner">
+                            <div class="cflow-icon">
+                                <!-- CSS3 -->
+                                <svg viewBox="0 0 24 24" width="54" height="54" fill="currentColor">
+                                    <path
+                                        d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm17.09 4.413L5.41 4.41l.213 2.622 10.125.002-.255 2.716h-6.64l.24 2.573h6.182l-.366 3.523-2.91.804-2.956-.81-.188-2.11h-2.61l.29 3.855L12 19.288l5.373-1.53L18.59 4.414z" />
+                                </svg>
+                            </div>
+                            <div class="cflow-badge">Frontend</div>
+                            <h3>CSS3</h3>
+                            <p>Flexbox · Grid · Animations · Responsive Design · Glassmorphism</p>
+                            <div class="cflow-details">
+                                <p>Advanced CSS including Flexbox, Grid layouts, and custom animations. Specialized in responsive design, CSS variables, and modern glassmorphism UI effects with backdrop-filter.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cflow-card">
+                        <div class="cflow-card-inner">
+                            <div class="cflow-icon">
+                                <!-- JavaScript -->
+                                <svg viewBox="0 0 24 24" width="54" height="54" fill="currentColor">
+                                    <path
+                                        d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z" />
+                                </svg>
+                            </div>
+                            <div class="cflow-badge">Frontend</div>
+                            <h3>JavaScript</h3>
+                            <p>DOM Manipulation · ES6+ · Async · API Fetching · Events</p>
+                            <div class="cflow-details">
+                                <p>Strong command of modern JavaScript (ES6+), async/await patterns, and DOM manipulation. Experienced with REST API integration, event handling, and building interactive web applications.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cflow-card">
+                        <div class="cflow-card-inner">
+                            <div class="cflow-icon">
+                                <!-- SQL -->
+                                <svg viewBox="0 0 24 24" width="54" height="54" fill="currentColor">
+                                    <path
+                                        d="M12 2C6.5 2 2 4.24 2 7v10c0 2.76 4.5 5 10 5s10-2.24 10-5V7c0-2.76-4.5-5-10-5zm0 2c4.42 0 8 1.79 8 3s-3.58 3-8 3-8-1.79-8-3 3.58-3 8-3zm8 8c0 1.21-3.58 3-8 3s-8-1.79-8-3V9.3c1.77 1.05 4.7 1.7 8 1.7s6.23-.65 8-1.7V12zm0 5c0 1.21-3.58 3-8 3s-8-1.79-8-3v-2.7c1.77 1.05 4.7 1.7 8 1.7s6.23-.65 8-1.7V17z" />
+                                </svg>
+                            </div>
+                            <div class="cflow-badge">Database</div>
+                            <h3>SQL</h3>
+                            <p>Queries · Relational Design · Aggregations · Schema Management</p>
+                            <div class="cflow-details">
+                                <p>Proficient in writing complex SQL queries, database design, and optimization. Experienced with relational database concepts, joins, subqueries, and managing database schemas.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cflow-card">
+                        <div class="cflow-card-inner">
+                            <div class="cflow-icon">
+                                <!-- Git -->
+                                <svg viewBox="0 0 24 24" width="54" height="54" fill="currentColor">
+                                    <path
+                                        d="M12 .297c-6.63 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                                </svg>
+                            </div>
+                            <div class="cflow-badge">DevOps</div>
+                            <h3>Git & GitHub</h3>
+                            <p>Version Control · Branching · Remote Repos · Pull Requests</p>
+                            <div class="cflow-details">
+                                <p>Experienced with Git version control, branching strategies, and collaborative workflows. Proficient in using GitHub for code management, pull requests, and team collaboration.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div><!-- end cflow-track -->
+
+                <!-- Right arrow -->
+                <button class="cflow-btn cflow-btn--next" id="cfNext" aria-label="Next">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                </button>
+
+                <!-- Dots -->
+                <div class="cflow-dots" id="cfDots"></div>
+            </div>
+        </section>
+
+
+
+        <!-- Projects Section -->
+        <section id="projects" class="projects-section scroll-section reveal">
+            <div class="section-header">
+                <h2>Featured Projects</h2>
+                <p class="projects-sub">A selection of things I've built</p>
+                <div class="section-divider"></div>
+            </div>
+
+            <!-- Marquee outer: overflow hidden + fade edges -->
+            <div class="marquee-outer">
+                <div class="marquee-track" id="marqueeTrack">
+
+                    <!-- ======= Original set ======= -->
+                    <div class="pcard">
+                        <span class="pcard-icon">🌿</span>
+                        <h3 class="pcard-name" onclick="openModal('GreenCure')">GreenCure</h3>
+                        <span class="pcard-cat">AI &amp; Java</span>
+                        <div class="pcard-tags"><span>Java</span><span>AI Models</span><span>API</span></div>
+                    </div>
+
+                    <div class="pcard">
+                        <span class="pcard-icon">🔗</span>
+                        <h3 class="pcard-name" onclick="openModal('Blockchain Cert Verify')">Blockchain Cert Verify</h3>
+                        <span class="pcard-cat">Blockchain &amp; Web3</span>
+                        <div class="pcard-tags"><span>Solidity</span><span>Ethereum</span><span>Web3.js</span></div>
+                    </div>
+
+                    <div class="pcard">
+                        <span class="pcard-icon">💰</span>
+                        <h3 class="pcard-name" onclick="openModal('Expense Tracker')">Expense Tracker</h3>
+                        <span class="pcard-cat">Fintech</span>
+                        <div class="pcard-tags"><span>Java</span><span>SQL</span><span>Charts API</span></div>
+                    </div>
+
+                    <div class="pcard">
+                        <span class="pcard-icon">📖</span>
+                        <h3 class="pcard-name" onclick="openModal('My Dictionary App')">My Dictionary App</h3>
+                        <span class="pcard-cat">Web Utility</span>
+                        <div class="pcard-tags"><span>JavaScript</span><span>API</span><span>CSS</span></div>
+                    </div>
+
+                    <div class="pcard">
+                        <span class="pcard-icon">🚀</span>
+                        <h3 class="pcard-name" onclick="openModal('Portfolio Website')">Portfolio Website</h3>
+                        <span class="pcard-cat">Portfolio</span>
+                        <div class="pcard-tags"><span>HTML5</span><span>CSS3</span><span>JS</span></div>
+                    </div>
+
+                    <!-- ======= Duplicate set for seamless loop ======= -->
+                    <div class="pcard" aria-hidden="true">
+                        <span class="pcard-icon">🌿</span>
+                        <h3 class="pcard-name" onclick="openModal('GreenCure')">GreenCure</h3>
+                        <span class="pcard-cat">AI &amp; Java</span>
+                        <div class="pcard-tags"><span>Java</span><span>AI Models</span><span>API</span></div>
+                    </div>
+
+                    <div class="pcard" aria-hidden="true">
+                        <span class="pcard-icon">🔗</span>
+                        <h3 class="pcard-name" onclick="openModal('Blockchain Cert Verify')">Blockchain Cert Verify</h3>
+                        <span class="pcard-cat">Blockchain &amp; Web3</span>
+                        <div class="pcard-tags"><span>Solidity</span><span>Ethereum</span><span>Web3.js</span></div>
+                    </div>
+
+                    <div class="pcard" aria-hidden="true">
+                        <span class="pcard-icon">💰</span>
+                        <h3 class="pcard-name" onclick="openModal('Expense Tracker')">Expense Tracker</h3>
+                        <span class="pcard-cat">Fintech</span>
+                        <div class="pcard-tags"><span>Java</span><span>SQL</span><span>Charts API</span></div>
+                    </div>
+
+                    <div class="pcard" aria-hidden="true">
+                        <span class="pcard-icon">📖</span>
+                        <h3 class="pcard-name" onclick="openModal('My Dictionary App')">My Dictionary App</h3>
+                        <span class="pcard-cat">Web Utility</span>
+                        <div class="pcard-tags"><span>JavaScript</span><span>API</span><span>CSS</span></div>
+                    </div>
+
+                    <div class="pcard" aria-hidden="true">
+                        <span class="pcard-icon">🚀</span>
+                        <h3 class="pcard-name" onclick="openModal('Portfolio Website')">Portfolio Website</h3>
+                        <span class="pcard-cat">Portfolio</span>
+                        <div class="pcard-tags"><span>HTML5</span><span>CSS3</span><span>JS</span></div>
+                    </div>
+
+                </div><!-- end marquee-track -->
+            </div><!-- end marquee-outer -->
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section scroll-section reveal">
+            <div class="section-header">
+                <h2>Contact Me</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="contact-grid">
+
+                <!-- Contact Details -->
+                <div class="contact-info">
+                    <h3>Let's collaborate on a project!</h3>
+                    <p class="contact-subtext">
+                        I am currently open to internship opportunities, junior developer roles, and freelance
+                        collaborations. Drop me a line or connect with me via social media.
+                    </p>
+
+                    <div class="contact-detail-items">
+                        <div class="detail-item">
+                            <span class="detail-icon">📧</span>
+                            <div class="detail-content">
+                                <h5>Email</h5>
+                                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=archanak2074@gmail.com"
+                                    target="_blank">
+                                    archanak2074@gmail.com
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="social-links-wrapper">
+                        <h4>Connect on Social</h4>
+                        <div class="social-links">
+                            <!-- LinkedIn Link -->
+                            <a href="https://www.linkedin.com/in/archana-k-79a759337/" target="_blank"
+                                rel="noopener noreferrer" class="social-btn linkedin-btn" title="LinkedIn Profile">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                                    <path
+                                        d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                                </svg>
+                                <span>LinkedIn</span>
+                            </a>
+                            <!-- GitHub Link (Points to LinkedIn as user code originally had, let's keep user link but name it correctly) -->
+                            <a href="https://github.com/Archana2500" target="_blank" rel="noopener noreferrer"
+                                class="social-btn github-btn" title="GitHub Profile">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                                    <path
+                                        d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                                </svg>
+                                <span>GitHub Link</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form Card -->
+                <div class="contact-form-container">
+                    <form class="contact-form"
+                        onsubmit="event.preventDefault(); alert('Thank you! This is a demo form. Archana will get back to you soon.');">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" required placeholder="john@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" rows="5" required
+                                placeholder="Hello, I'd love to chat about..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-submit">Send Message</button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Project Details Modal -->
+    <div id="projectModal" class="project-modal">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div class="modal-header">
+                <span id="modalIcon" class="modal-icon"></span>
+                <h2 id="modalTitle"></h2>
+                <span id="modalCategory" class="modal-category"></span>
+            </div>
+            <div class="modal-body">
+                <p id="modalDescription"></p>
+                <div id="modalTags" class="modal-tags"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Certificate Modal -->
+    <div id="certificateModal" class="certificate-modal">
+        <div class="modal-overlay" onclick="closeCertificateModal()"></div>
+        <div class="certificate-modal-content">
+            <button class="modal-close" onclick="closeCertificateModal()">&times;</button>
+            <div class="certificate-modal-header">
+                <h2 id="certificateTitle"></h2>
+                <p id="certificateIssuer"></p>
+            </div>
+            <div class="certificate-modal-body">
+                <img id="certificateImage" src="" alt="Certificate" class="certificate-image">
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <p>© 2026 Archana K | All Rights Reserved</p>
+            <p class="footer-subtext">Designed with premium glassmorphic components and fluid CSS animations.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Script -->
+    <script>
+        // Toggle dropdown menu
+        function toggleMenu() {
+            const dropdown = document.getElementById('dropdownMenu');
+            dropdown.classList.toggle('active');
+        }
+
+        // Close dropdown menu
+        function closeDropdown() {
+            const dropdown = document.getElementById('dropdownMenu');
+            dropdown.classList.remove('active');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('dropdownMenu');
+            const menuBtn = document.querySelector('.menu-toggle-btn');
+            
+            if (!dropdown.contains(e.target) && !menuBtn.contains(e.target)) {
+                dropdown.classList.remove('active');
+            }
+        });
+
+        // Project data object
+        const projectData = {
+            'GreenCure': {
+                icon: '🌿',
+                category: 'AI & Java',
+                description: 'An AI-powered medicinal plant detection system using Java and machine learning models to identify medicinal content present in leaves. The system detects leaf names, their medicinal usage, and treatments to cure human diseases. Uses advanced image processing techniques and trained models to analyze leaf characteristics and provide comprehensive medicinal information.',
+                tags: ['Java', 'AI Models', 'API', 'Image Processing', 'Machine Learning']
+            },
+            'Blockchain Cert Verify': {
+                icon: '🔗',
+                category: 'Blockchain & Web3',
+                description: 'A blockchain-based certificate verification system built with Solidity smart contracts on Ethereum, enabling tamper-proof academic and professional credential verification. The system ensures authenticity and prevents fraud by storing certificates on an immutable blockchain.',
+                tags: ['Solidity', 'Ethereum', 'Web3.js', 'Smart Contracts', 'Decentralized']
+            },
+            'Expense Tracker': {
+                icon: '💰',
+                category: 'Fintech',
+                description: 'A comprehensive expense tracking application with Java backend, SQL database, and interactive charts API for visualizing spending patterns and budget management. Features include expense categorization, monthly reports, and budget alerts.',
+                tags: ['Java', 'SQL', 'Charts API', 'Spring Boot', 'Data Visualization']
+            },
+            'My Dictionary App': {
+                icon: '📖',
+                category: 'Web Utility',
+                description: 'A web-based dictionary application using JavaScript and external APIs to provide definitions, pronunciations, and examples for millions of words with a clean, responsive interface. Includes features like word history, favorites, and audio pronunciation.',
+                tags: ['JavaScript', 'API', 'CSS', 'Fetch API', 'REST']
+            },
+            'Portfolio Website': {
+                icon: '🚀',
+                category: 'Portfolio',
+                description: 'A modern, responsive portfolio website featuring glassmorphism design, smooth animations, and interactive elements built with HTML5, CSS3, and vanilla JavaScript. Showcases projects, skills, and contact information with a premium aesthetic.',
+                tags: ['HTML5', 'CSS3', 'JS', 'Glassmorphism', 'Responsive Design']
+            }
+        };
+
+        // Open modal with project details
+        function openModal(projectName) {
+            const project = projectData[projectName];
+            if (!project) return;
+
+            document.getElementById('modalIcon').textContent = project.icon;
+            document.getElementById('modalTitle').textContent = projectName;
+            document.getElementById('modalCategory').textContent = project.category;
+            document.getElementById('modalDescription').textContent = project.description;
+            
+            const tagsContainer = document.getElementById('modalTags');
+            tagsContainer.innerHTML = '';
+            project.tags.forEach(tag => {
+                const span = document.createElement('span');
+                span.textContent = tag;
+                tagsContainer.appendChild(span);
+            });
+
+            document.getElementById('projectModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('projectModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+                closeCertificateModal();
+            }
+        });
+
+        // Certificate data object
+        const certificateData = {
+            'fullstack-internship': {
+                title: 'Full Stack Software Development Internship',
+                issuer: 'AiRobossoft Products and Services LLP',
+                image: 'internship_certificate.jpg'
+            }
+        };
+
+        // Open certificate modal
+        function openCertificateModal(certificateId) {
+            const certificate = certificateData[certificateId];
+            if (!certificate) return;
+
+            document.getElementById('certificateTitle').textContent = certificate.title;
+            document.getElementById('certificateIssuer').textContent = certificate.issuer;
+            document.getElementById('certificateImage').src = certificate.image;
+
+            document.getElementById('certificateModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close certificate modal
+        function closeCertificateModal() {
+            document.getElementById('certificateModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // 1. Mobile Navigation Toggle
+        const mobileToggle = document.querySelector('.mobile-nav-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileToggle.addEventListener('click', () => {
+            mobileToggle.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile nav when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileToggle.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // 2. Typing Effect for Hero Subtitle
+        const words = ["Java Developer", "Web Developer", "Problem Solver"];
+        let wordIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingSpeed = 100;
+        const erasingSpeed = 50;
+        const delayBetweenWords = 2000;
+        const typingTextSpan = document.querySelector('.typing-text');
+
+        function type() {
+            const currentWord = words[wordIndex];
+
+            if (isDeleting) {
+                // Delete characters
+                typingTextSpan.textContent = currentWord.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                // Type characters
+                typingTextSpan.textContent = currentWord.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            if (!isDeleting && charIndex === currentWord.length) {
+                // Word typing is complete, wait and delete
+                isDeleting = true;
+                setTimeout(type, delayBetweenWords);
+            } else if (isDeleting && charIndex === 0) {
+                // Word deletion is complete, move to next word
+                isDeleting = false;
+                wordIndex = (wordIndex + 1) % words.length;
+                setTimeout(type, 500);
+            } else {
+                // Continue typing or deleting
+                setTimeout(type, isDeleting ? erasingSpeed : typingSpeed);
+            }
+        }
+
+        // Initialize typing effect
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(type, 1000);
+        });
+
+        // 3. Scroll Reveal Animations (using Intersection Observer)
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    // Stop observing once revealed to maintain state
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Add reveal classes dynamically to other content elements for consistent page entry
+        document.querySelectorAll('.skill-card').forEach((card, index) => {
+            card.classList.add('reveal');
+            card.style.transitionDelay = `${index * 0.1}s`;
+            revealObserver.observe(card);
+        });
+
+        document.querySelectorAll('.proj-item').forEach((item, index) => {
+            item.classList.add('reveal');
+            item.style.transitionDelay = `${index * 0.07}s`;
+            revealObserver.observe(item);
+        });
+
+        // 4. Smooth Scrolling for Navbar Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const targetElement = document.querySelector(href);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // 5. Project Accordion — click name to expand details
+        const projItems = document.querySelectorAll('.proj-item');
+        projItems.forEach(item => {
+            const trigger = item.querySelector('.proj-trigger');
+            trigger.addEventListener('click', () => {
+                const isOpen = item.classList.contains('is-open');
+
+                // Close all open items first (accordion: one open at a time)
+                projItems.forEach(i => {
+                    i.classList.remove('is-open');
+                    i.querySelector('.proj-trigger').setAttribute('aria-expanded', 'false');
+                });
+
+                // If it wasn't open before, open it now
+                if (!isOpen) {
+                    item.classList.add('is-open');
+                    trigger.setAttribute('aria-expanded', 'true');
+                }
+            });
+        });
+
+
+
+        // =====================================================================
+        // 6. 3D Cover-Flow Carousel for Skills Section
+        // =====================================================================
+        (function () {
+            const track = document.getElementById('cfTrack');
+            const dotsWrap = document.getElementById('cfDots');
+            const btnPrev = document.getElementById('cfPrev');
+            const btnNext = document.getElementById('cfNext');
+
+            if (!track) return;
+
+            const cards = Array.from(track.querySelectorAll('.cflow-card'));
+            const total = cards.length;
+            const angleStep = 360 / total;   // degrees between consecutive cards
+            const radius = 340;           // cylinder radius in px
+            let current = 0;
+            let autoTimer = null;
+
+            // ---- Build dot indicators ----
+            cards.forEach((_, i) => {
+                const dot = document.createElement('button');
+                dot.className = 'cflow-dot' + (i === 0 ? ' cf-active' : '');
+                dot.setAttribute('aria-label', 'Go to skill ' + (i + 1));
+                dot.addEventListener('click', () => { stopAuto(); goTo(i); startAuto(); });
+                dotsWrap.appendChild(dot);
+            });
+
+            // ---- Position all cards in 3-D space ----
+            function positionCards() {
+                cards.forEach((card, i) => {
+                    const angle = angleStep * (i - current);
+                    const rad = (angle * Math.PI) / 180;
+                    const tx = Math.sin(rad) * radius;
+                    const tz = Math.cos(rad) * radius - radius;
+                    const scale = 0.5 + 0.5 * Math.cos(rad);
+                    const opac = 0.25 + 0.75 * Math.max(0, Math.cos(rad));
+
+                    card.style.transform = `translateX(${tx}px) translateZ(${tz}px) scale(${scale})`;
+                    card.style.opacity = opac;
+                    card.style.zIndex = Math.round(scale * 10);
+                    card.style.filter = i === current ? 'brightness(1)' : 'brightness(0.6)';
+
+                    // Active styling class for the front card
+                    card.classList.toggle('cf-active', i === current);
+                });
+
+                // Update dot indicators
+                dotsWrap.querySelectorAll('.cflow-dot').forEach((d, i) => {
+                    d.classList.toggle('cf-active', i === current);
+                });
+            }
+
+            // ---- Navigation helpers ----
+            function goTo(index) {
+                current = ((index % total) + total) % total;
+                positionCards();
+            }
+            function next() { goTo(current + 1); }
+            function prev() { goTo(current - 1); }
+
+            // ---- Auto-advance every 3.5 s ----
+            function startAuto() { autoTimer = setInterval(next, 3500); }
+            function stopAuto() { clearInterval(autoTimer); }
+
+            // Arrow buttons
+            btnNext.addEventListener('click', () => { stopAuto(); next(); startAuto(); });
+            btnPrev.addEventListener('click', () => { stopAuto(); prev(); startAuto(); });
+
+            // Click any side card to bring it front
+            cards.forEach((card, i) => {
+                card.addEventListener('click', () => {
+                    if (i !== current) { stopAuto(); goTo(i); startAuto(); }
+                });
+            });
+
+            // Keyboard arrow navigation (when Skills section is in view)
+            document.addEventListener('keydown', e => {
+                const section = document.getElementById('skills');
+                if (!section) return;
+                const rect = section.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    if (e.key === 'ArrowRight') { stopAuto(); next(); startAuto(); }
+                    if (e.key === 'ArrowLeft') { stopAuto(); prev(); startAuto(); }
+                }
+            });
+
+            // Touch / swipe support
+            let touchStartX = 0;
+            track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+            track.addEventListener('touchend', e => {
+                const dx = e.changedTouches[0].clientX - touchStartX;
+                if (Math.abs(dx) > 40) { stopAuto(); (dx < 0 ? next : prev)(); startAuto(); }
+            });
+
+            // Pause auto-play when hovering over the carousel wrapper
+            const wrapper = track.closest('.cflow-wrapper');
+            if (wrapper) {
+                wrapper.addEventListener('mouseenter', stopAuto);
+                wrapper.addEventListener('mouseleave', startAuto);
+            }
+
+            // Initialise
+            positionCards();
+            startAuto();
+        })();
+
+        // Mouse Spotlight Glow Follower
+        const mouseGlow = document.getElementById('mouseGlow');
+        if (mouseGlow) {
+            window.addEventListener('mousemove', (e) => {
+                mouseGlow.style.left = e.clientX + 'px';
+                mouseGlow.style.top = e.clientY + 'px';
+            });
+        }
+    </script>
+
+</body>
+
+</html>
