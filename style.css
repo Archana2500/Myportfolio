@@ -1220,7 +1220,7 @@ section:hover .section-divider {
 .marquee-track {
     display: flex;
     gap: 30px;
-    animation: marquee-scroll 30s linear infinite;
+    animation: marquee-scroll 10s linear infinite;
     padding: 0 20px;
 }
 
