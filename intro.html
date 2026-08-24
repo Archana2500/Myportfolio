@@ -8,90 +8,389 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="intro.css">
+    <style>
+        /* ── Horizontal Flower Row ── */
+        .flower-row {
+            position: fixed;
+            bottom: 8%;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: row;
+            align-items: flex-end;
+            gap: 60px;
+            z-index: 8;
+            pointer-events: none;
+        }
+
+        .flower {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0;
+            animation: flower-appear 1.2s ease forwards;
+        }
+        .flower:nth-child(1) { animation-delay: 0.4s; }
+        .flower:nth-child(2) { animation-delay: 0.7s; }
+        .flower:nth-child(3) { animation-delay: 1.0s; }
+
+        @keyframes flower-appear {
+            from { opacity: 0; transform: translateY(20px) scale(0.7); }
+            to   { opacity: 1; transform: translateY(0)   scale(1); }
+        }
+
+        .flower svg {
+            filter: drop-shadow(0 0 12px currentColor);
+            animation: flower-float 3s ease-in-out infinite alternate;
+        }
+        .flower:nth-child(1) svg { animation-delay: 0s; }
+        .flower:nth-child(2) svg { animation-delay: 0.6s; }
+        .flower:nth-child(3) svg { animation-delay: 1.2s; }
+
+        @keyframes flower-float {
+            0%   { transform: translateY(0px)  rotate(-4deg); }
+            100% { transform: translateY(-10px) rotate(4deg); }
+        }
+
+        .flower-stem {
+            width: 3px;
+            height: 40px;
+            border-radius: 2px;
+            margin-top: -2px;
+        }
+        .flower:nth-child(1) .flower-stem { background: linear-gradient(to bottom, #a855f7, #6d28d9); }
+        .flower:nth-child(2) .flower-stem { background: linear-gradient(to bottom, #e879f9, #be185d); }
+        .flower:nth-child(3) .flower-stem { background: linear-gradient(to bottom, #38bdf8, #0284c7); }
+    </style>
 </head>
 <body>
-    <div class="intro-container">
-        <div class="background-particles" id="particles"></div>
-        
-        <div class="intro-content">
-            <div class="intro-text">
-                <h1 class="intro-title">
-                    <span class="letter">H</span>
-                    <span class="letter">e</span>
-                    <span class="letter">l</span>
-                    <span class="letter">l</span>
-                    <span class="letter">o</span>
-                    <span class="letter">,</span>
-                </h1>
-                <h2 class="intro-subtitle">
-                    <span class="word">I'm</span>
-                    <span class="word highlight">Archana</span>
-                    <span class="word">K</span>
-                </h2>
-                <p class="intro-description">Every project is a step forward in my journey as a developer. Welcome to my portfolio, where I showcase my projects, skills, and passion for building meaningful software.</p>
-                <p class="intro-tagline">Java Developer & Full-Stack Enthusiast</p>
-            </div>
-            
-            <div class="intro-ak-circle">
-                <div class="ak-text">AK</div>
-                <div class="circle-glow"></div>
-            </div>
-            
-            <button class="enter-btn" onclick="enterPortfolio()">
-                <span class="btn-text">Enter Portfolio</span>
-                <div class="btn-arrow">→</div>
-            </button>
+
+    <!-- Canvas for orb trail / glowing line -->
+    <canvas id="trailCanvas"></canvas>
+
+    <!-- The glowing orb element -->
+    <div class="orb" id="orb">
+        <div class="orb-core"></div>
+        <div class="orb-ring"></div>
+        <div class="orb-glow"></div>
+    </div>
+
+    <!-- Burst particles (created by JS) -->
+    <div class="burst-container" id="burstContainer"></div>
+
+    <!-- Main intro text (hidden until orb completes) -->
+    <div class="intro-screen" id="introScreen">
+        <div class="intro-line1" id="line1">Welcome to My Portfolio</div>
+        <div class="intro-line2" id="line2">
+            Hi, I'm <span class="name-highlight">Archana K</span>
+            <span class="role-text"> — Java Full Stack Developer</span>
         </div>
-        
-        <div class="loading-bar">
-            <div class="loading-progress"></div>
+        <div class="intro-code-tag" id="codeLine">// Loading something awesome...</div>
+    </div>
+
+    <!-- Horizontal Flower Row -->
+    <div class="flower-row" id="flowerRow">
+        <!-- Flower 1: Purple -->
+        <div class="flower">
+            <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:#a855f7">
+                <!-- Petals -->
+                <ellipse cx="28" cy="14" rx="6" ry="12" fill="#a855f7" opacity="0.85"/>
+                <ellipse cx="28" cy="42" rx="6" ry="12" fill="#a855f7" opacity="0.85"/>
+                <ellipse cx="14" cy="28" rx="12" ry="6" fill="#a855f7" opacity="0.85"/>
+                <ellipse cx="42" cy="28" rx="12" ry="6" fill="#a855f7" opacity="0.85"/>
+                <ellipse cx="17.5" cy="17.5" rx="6" ry="12" transform="rotate(45 17.5 17.5)" fill="#c084fc" opacity="0.75"/>
+                <ellipse cx="38.5" cy="17.5" rx="6" ry="12" transform="rotate(-45 38.5 17.5)" fill="#c084fc" opacity="0.75"/>
+                <ellipse cx="17.5" cy="38.5" rx="6" ry="12" transform="rotate(-45 17.5 38.5)" fill="#c084fc" opacity="0.75"/>
+                <ellipse cx="38.5" cy="38.5" rx="6" ry="12" transform="rotate(45 38.5 38.5)" fill="#c084fc" opacity="0.75"/>
+                <!-- Center -->
+                <circle cx="28" cy="28" r="9" fill="#ede9fe"/>
+                <circle cx="28" cy="28" r="5" fill="#7c3aed"/>
+            </svg>
+            <div class="flower-stem"></div>
+        </div>
+
+        <!-- Flower 2: Pink -->
+        <div class="flower">
+            <svg width="64" height="64" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:#e879f9">
+                <ellipse cx="28" cy="14" rx="6" ry="12" fill="#e879f9" opacity="0.85"/>
+                <ellipse cx="28" cy="42" rx="6" ry="12" fill="#e879f9" opacity="0.85"/>
+                <ellipse cx="14" cy="28" rx="12" ry="6" fill="#e879f9" opacity="0.85"/>
+                <ellipse cx="42" cy="28" rx="12" ry="6" fill="#e879f9" opacity="0.85"/>
+                <ellipse cx="17.5" cy="17.5" rx="6" ry="12" transform="rotate(45 17.5 17.5)" fill="#f0abfc" opacity="0.75"/>
+                <ellipse cx="38.5" cy="17.5" rx="6" ry="12" transform="rotate(-45 38.5 17.5)" fill="#f0abfc" opacity="0.75"/>
+                <ellipse cx="17.5" cy="38.5" rx="6" ry="12" transform="rotate(-45 17.5 38.5)" fill="#f0abfc" opacity="0.75"/>
+                <ellipse cx="38.5" cy="38.5" rx="6" ry="12" transform="rotate(45 38.5 38.5)" fill="#f0abfc" opacity="0.75"/>
+                <circle cx="28" cy="28" r="9" fill="#fdf4ff"/>
+                <circle cx="28" cy="28" r="5" fill="#db2777"/>
+            </svg>
+            <div class="flower-stem"></div>
+        </div>
+
+        <!-- Flower 3: Cyan -->
+        <div class="flower">
+            <svg width="52" height="52" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:#38bdf8">
+                <ellipse cx="28" cy="14" rx="6" ry="12" fill="#38bdf8" opacity="0.85"/>
+                <ellipse cx="28" cy="42" rx="6" ry="12" fill="#38bdf8" opacity="0.85"/>
+                <ellipse cx="14" cy="28" rx="12" ry="6" fill="#38bdf8" opacity="0.85"/>
+                <ellipse cx="42" cy="28" rx="12" ry="6" fill="#38bdf8" opacity="0.85"/>
+                <ellipse cx="17.5" cy="17.5" rx="6" ry="12" transform="rotate(45 17.5 17.5)" fill="#7dd3fc" opacity="0.75"/>
+                <ellipse cx="38.5" cy="17.5" rx="6" ry="12" transform="rotate(-45 38.5 17.5)" fill="#7dd3fc" opacity="0.75"/>
+                <ellipse cx="17.5" cy="38.5" rx="6" ry="12" transform="rotate(-45 17.5 38.5)" fill="#7dd3fc" opacity="0.75"/>
+                <ellipse cx="38.5" cy="38.5" rx="6" ry="12" transform="rotate(45 38.5 38.5)" fill="#7dd3fc" opacity="0.75"/>
+                <circle cx="28" cy="28" r="9" fill="#e0f2fe"/>
+                <circle cx="28" cy="28" r="5" fill="#0284c7"/>
+            </svg>
+            <div class="flower-stem"></div>
         </div>
     </div>
 
+    <!-- Overlay that slides in to transition to portfolio -->
+    <div class="page-overlay" id="pageOverlay"></div>
+
     <script>
-        // Particle animation
-        function createParticles() {
-            const container = document.getElementById('particles');
-            const particleCount = 50;
-            
-            for (let i = 0; i < particleCount; i++) {
-                const particle = document.createElement('div');
-                particle.className = 'particle';
-                particle.style.left = Math.random() * 100 + '%';
-                particle.style.top = Math.random() * 100 + '%';
-                particle.style.animationDelay = Math.random() * 5 + 's';
-                particle.style.animationDuration = (Math.random() * 10 + 5) + 's';
-                container.appendChild(particle);
+    (() => {
+        // Canvas setup
+        const canvas = document.getElementById('trailCanvas');
+        const ctx    = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width  = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const W = () => canvas.width;
+        const H = () => canvas.height;
+
+        // Orb element
+        const orb = document.getElementById('orb');
+
+        // Timeline (ms)
+        const TRAVEL_DURATION = 1600;
+        const BURST_DELAY     = 50;
+        const TEXT_REVEAL_MS  = 2200;
+        const FADE_OUT_MS     = 4400;
+        const REDIRECT_MS     = 5000;
+
+        // Trail points
+        let trailPoints = [];
+
+        // Orb travel positions
+        let startX, startY, endX, endY;
+
+        function initPositions() {
+            startX = W() * 0.08;
+            startY = H() * 0.15;
+            endX   = W() * 0.5;
+            endY   = H() * 0.5;
+        }
+
+        // Ease-in-out cubic
+        function easeInOut(t) {
+            return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        }
+
+        let travelStart   = null;
+        let currentX, currentY;
+
+        function animateOrb(timestamp) {
+            if (!travelStart) travelStart = timestamp;
+            const elapsed  = timestamp - travelStart;
+            const progress = Math.min(elapsed / TRAVEL_DURATION, 1);
+            const eased    = easeInOut(progress);
+
+            currentX = startX + (endX - startX) * eased;
+            currentY = startY + (endY - startY) * eased;
+
+            // Move orb DOM element
+            orb.style.left = currentX + 'px';
+            orb.style.top  = currentY + 'px';
+
+            // Store trail point
+            trailPoints.push({ x: currentX, y: currentY });
+
+            // Draw trail on canvas
+            drawTrail();
+
+            if (progress < 1) {
+                requestAnimationFrame(animateOrb);
+            } else {
+                // Burst!
+                setTimeout(() => triggerBurst(currentX, currentY), BURST_DELAY);
             }
         }
-        
-        createParticles();
-        
-        // Letter animation
-        const letters = document.querySelectorAll('.letter');
-        letters.forEach((letter, index) => {
-            letter.style.animationDelay = (index * 0.1) + 's';
-        });
-        
-        // Word animation
-        const words = document.querySelectorAll('.word');
-        words.forEach((word, index) => {
-            word.style.animationDelay = (0.5 + index * 0.2) + 's';
-        });
-        
-        // Enter portfolio
-        function enterPortfolio() {
-            document.body.classList.add('exiting');
+
+        // Trail drawing
+        function drawTrail() {
+            ctx.clearRect(0, 0, W(), H());
+            if (trailPoints.length < 2) return;
+
+            for (let i = 1; i < trailPoints.length; i++) {
+                const frac  = i / trailPoints.length;
+                const alpha = frac * 0.85;
+                const width = frac * 7;
+
+                ctx.beginPath();
+                ctx.moveTo(trailPoints[i - 1].x, trailPoints[i - 1].y);
+                ctx.lineTo(trailPoints[i].x, trailPoints[i].y);
+                ctx.strokeStyle = `rgba(139, 92, 246, ${alpha})`;
+                ctx.lineWidth   = width;
+                ctx.lineCap     = 'round';
+                ctx.shadowColor = '#a855f7';
+                ctx.shadowBlur  = 18;
+                ctx.stroke();
+            }
+
+            // Bright inner core
+            ctx.beginPath();
+            ctx.moveTo(trailPoints[0].x, trailPoints[0].y);
+            for (let i = 1; i < trailPoints.length; i++) {
+                ctx.lineTo(trailPoints[i].x, trailPoints[i].y);
+            }
+            ctx.strokeStyle = 'rgba(232, 121, 249, 0.7)';
+            ctx.lineWidth   = 2;
+            ctx.shadowColor = '#e879f9';
+            ctx.shadowBlur  = 30;
+            ctx.stroke();
+        }
+
+        // Burst effect
+        const burstContainer = document.getElementById('burstContainer');
+
+        function triggerBurst(cx, cy) {
+            // Pop orb
+            orb.style.transition  = 'opacity 0.3s ease, transform 0.3s ease';
+            orb.style.opacity     = '0';
+            orb.style.transform   = 'translate(-50%, -50%) scale(3)';
+
+            const PARTICLE_COUNT = 28;
+            for (let i = 0; i < PARTICLE_COUNT; i++) {
+                const p        = document.createElement('div');
+                p.className    = 'burst-particle';
+                const angle    = (i / PARTICLE_COUNT) * 360;
+                const distance = 80 + Math.random() * 130;
+                const size     = 4 + Math.random() * 7;
+                const duration = 0.6 + Math.random() * 0.6;
+
+                p.style.cssText = `
+                    left: ${cx}px;
+                    top:  ${cy}px;
+                    width:  ${size}px;
+                    height: ${size}px;
+                    --angle: ${angle}deg;
+                    --dist:  ${distance}px;
+                    --dur:   ${duration}s;
+                `;
+                burstContainer.appendChild(p);
+                setTimeout(() => p.remove(), (duration + 0.3) * 1000);
+            }
+
+            // Draw expanding ring on canvas
+            drawBurstRing(cx, cy);
+
+            // Reveal text after ring finishes
+            setTimeout(() => showText(), TEXT_REVEAL_MS - TRAVEL_DURATION - BURST_DELAY);
+        }
+
+        function drawBurstRing(cx, cy) {
+            let radius = 0;
+            const maxR = 200;
+
+            function grow() {
+                ctx.clearRect(0, 0, W(), H());
+                drawTrail(); // Keep trail visible
+
+                const frac = radius / maxR;
+
+                // Outer ring
+                ctx.beginPath();
+                ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+                ctx.strokeStyle = `rgba(168, 85, 247, ${(1 - frac) * 0.9})`;
+                ctx.lineWidth   = 4 * (1 - frac * 0.6);
+                ctx.shadowColor = '#a855f7';
+                ctx.shadowBlur  = 35;
+                ctx.stroke();
+
+                // Inner ring
+                if (radius > 25) {
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, radius * 0.55, 0, Math.PI * 2);
+                    ctx.strokeStyle = `rgba(232, 121, 249, ${(1 - frac) * 0.55})`;
+                    ctx.lineWidth   = 2;
+                    ctx.shadowBlur  = 20;
+                    ctx.stroke();
+                }
+
+                radius += 7;
+                if (radius <= maxR) {
+                    requestAnimationFrame(grow);
+                } else {
+                    fadeTrail();
+                }
+            }
+            grow();
+        }
+
+        function fadeTrail() {
+            let alpha = 1.0;
+            const step = () => {
+                alpha -= 0.025;
+                ctx.globalAlpha = Math.max(0, alpha);
+                ctx.clearRect(0, 0, W(), H());
+                if (alpha > 0) {
+                    drawTrail();
+                    requestAnimationFrame(step);
+                } else {
+                    ctx.globalAlpha = 1;
+                    ctx.clearRect(0, 0, W(), H());
+                }
+            };
+            step();
+        }
+
+        // Text reveal
+        const introScreen = document.getElementById('introScreen');
+        const line1       = document.getElementById('line1');
+        const line2       = document.getElementById('line2');
+        const codeLine    = document.getElementById('codeLine');
+
+        function showText() {
+            introScreen.classList.add('visible');
+            setTimeout(() => line1.classList.add('visible'),   80);
+            setTimeout(() => line2.classList.add('visible'),  620);
+            setTimeout(() => codeLine.classList.add('visible'), 1150);
+
+            // Schedule exit
+            setTimeout(() => beginExit(), FADE_OUT_MS - TEXT_REVEAL_MS);
+        }
+
+        // Exit
+        const overlay = document.getElementById('pageOverlay');
+
+        function beginExit() {
+            introScreen.style.transition = 'opacity 0.9s ease';
+            introScreen.style.opacity    = '0';
+
+            setTimeout(() => {
+                overlay.classList.add('covering');
+            }, 350);
+
             setTimeout(() => {
                 window.location.href = 'index.html';
-            }, 800);
+            }, REDIRECT_MS - FADE_OUT_MS);
         }
-        
-        // Auto-enter after 5 seconds (optional)
-        setTimeout(() => {
-            const loadingProgress = document.querySelector('.loading-progress');
-            loadingProgress.style.width = '100%';
-        }, 100);
+
+        // Kickoff
+        window.addEventListener('load', () => {
+            initPositions();
+            orb.style.left    = startX + 'px';
+            orb.style.top     = startY + 'px';
+            orb.style.opacity = '1';
+            setTimeout(() => requestAnimationFrame(animateOrb), 450);
+        });
+
+    })();
     </script>
 </body>
 </html>

@@ -1,355 +1,286 @@
 /* ==========================================================================
-   Intro Page Styles
+   Intro Cinematic Animation Styles
    ========================================================================== */
+
 :root {
-    --bg-primary: #060913;
-    --accent-primary: #8b5cf6;
-    --accent-secondary: #a855f7;
-    --accent-cyan: #e879f9;
-    --text-primary: #ffffff;
-    --text-secondary: #cbd5e1;
+    --bg-primary:       #060913;
+    --accent-purple:    #8b5cf6;
+    --accent-violet:    #a855f7;
+    --accent-pink:      #e879f9;
+    --accent-cyan:      #38bdf8;
+    --text-primary:     #ffffff;
+    --text-secondary:   #cbd5e1;
 }
 
-* {
+/* ── Reset ── */
+*, *::before, *::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* ── Body ── */
 body {
     background-color: var(--bg-primary);
-    background-image: 
-        radial-gradient(ellipse at 20% 20%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
-        radial-gradient(ellipse at 80% 80%, rgba(168, 85, 247, 0.12) 0%, transparent 50%),
-        radial-gradient(ellipse at 50% 50%, rgba(139, 92, 246, 0.08) 0%, transparent 70%);
-    background-size: 100% 100%;
-    background-attachment: fixed;
+    background-image:
+        radial-gradient(ellipse at 20% 20%, rgba(139, 92, 246, 0.18) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 75%, rgba(168, 85, 247, 0.14) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 50%, rgba(56, 189, 248, 0.05) 0%, transparent 70%);
     color: var(--text-primary);
     font-family: 'Outfit', sans-serif;
     overflow: hidden;
     height: 100vh;
-    transition: opacity 0.8s ease;
-}
-
-body.exiting {
-    opacity: 0;
-}
-
-.intro-container {
+    width: 100vw;
     position: relative;
-    width: 100%;
-    height: 100vh;
+}
+
+/* ── Canvas (trail layer) ── */
+#trailCanvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* ── Orb ── */
+.orb {
+    position: fixed;
+    transform: translate(-50%, -50%);
+    width: 50px;
+    height: 50px;
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0;   /* shown by JS after load */
+    will-change: left, top, opacity, transform;
+}
+
+.orb-core {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%,
+        #fff 0%,
+        var(--accent-pink) 30%,
+        var(--accent-purple) 65%,
+        transparent 100%);
+    filter: blur(1px);
+    animation: orb-pulse 1.4s ease-in-out infinite alternate;
+}
+
+.orb-ring {
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    border: 2px solid rgba(232, 121, 249, 0.5);
+    animation: orb-ring-spin 2s linear infinite;
+}
+
+.orb-glow {
+    position: absolute;
+    inset: -22px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.55) 0%, transparent 70%);
+    animation: orb-glow-breathe 1.4s ease-in-out infinite alternate;
+    filter: blur(8px);
+}
+
+@keyframes orb-pulse {
+    0%   { transform: scale(1);    filter: blur(1px) brightness(1); }
+    100% { transform: scale(1.15); filter: blur(2px) brightness(1.4); }
+}
+
+@keyframes orb-ring-spin {
+    0%   { transform: rotate(0deg)   scale(1); }
+    50%  { transform: rotate(180deg) scale(1.1); }
+    100% { transform: rotate(360deg) scale(1); }
+}
+
+@keyframes orb-glow-breathe {
+    0%   { opacity: 0.6; transform: scale(0.85); }
+    100% { opacity: 1.0; transform: scale(1.15); }
+}
+
+/* ── Burst Particles ── */
+.burst-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 15;
+}
+
+.burst-particle {
+    position: absolute;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, #fff 0%, var(--accent-pink) 40%, var(--accent-purple) 100%);
+    box-shadow: 0 0 8px 2px var(--accent-violet);
+    animation: burst-fly var(--dur, 0.8s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes burst-fly {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) rotate(var(--angle)) translateX(0);
+    }
+    70% {
+        opacity: 0.9;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) rotate(var(--angle)) translateX(var(--dist));
+    }
+}
+
+/* ── Intro Text Screen ── */
+.intro-screen {
+    position: fixed;
+    inset: 0;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
-}
-
-/* Background Particles */
-.background-particles {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 1;
-}
-
-.particle {
-    position: absolute;
-    width: 4px;
-    height: 4px;
-    background: var(--accent-primary);
-    border-radius: 50%;
-    opacity: 0.3;
-    animation: float-particle linear infinite;
-}
-
-@keyframes float-particle {
-    0% {
-        transform: translateY(100vh) rotate(0deg);
-        opacity: 0;
-    }
-    10% {
-        opacity: 0.5;
-    }
-    90% {
-        opacity: 0.5;
-    }
-    100% {
-        transform: translateY(-100vh) rotate(720deg);
-        opacity: 0;
-    }
-}
-
-/* Intro Content */
-.intro-content {
-    position: relative;
-    z-index: 10;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 40px;
-}
-
-.intro-text {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
     gap: 20px;
+    z-index: 20;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    text-align: center;
+    padding: 0 24px;
 }
 
-.intro-title {
-    font-size: 4rem;
+.intro-screen.visible {
+    opacity: 1;
+}
+
+/* ── Line 1: "Welcome to My Portfolio" ── */
+.intro-line1 {
+    font-size: clamp(2rem, 5vw, 3.8rem);
     font-weight: 800;
     letter-spacing: -0.02em;
-    display: flex;
-    gap: 8px;
-}
-
-.letter {
-    opacity: 0;
-    animation: letter-appear 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes letter-appear {
-    0% {
-        opacity: 0;
-        transform: translateY(30px) rotate(-10deg);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0) rotate(0deg);
-    }
-}
-
-.intro-subtitle {
-    font-size: 2.5rem;
-    font-weight: 600;
-    display: flex;
-    gap: 15px;
-    align-items: center;
-}
-
-.word {
-    opacity: 0;
-    animation: word-appear 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.word.highlight {
-    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary), var(--accent-cyan));
+    background: linear-gradient(135deg, #ffffff 0%, var(--accent-pink) 50%, var(--accent-purple) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    text-shadow: none;  /* text-shadow doesn't work with -webkit-text-fill-color */
+    filter: drop-shadow(0 0 24px rgba(232, 121, 249, 0.6));
 }
 
-@keyframes word-appear {
-    0% {
-        opacity: 0;
-        transform: translateX(-30px);
-    }
-    100% {
-        opacity: 1;
-        transform: translateX(0);
-    }
+.intro-line1.visible {
+    opacity: 1;
+    transform: translateY(0);
 }
 
-.intro-description {
-    font-size: 1.1rem;
+/* ── Line 2: "Hi, I'm Archana K — Java Full Stack Developer" ── */
+.intro-line2 {
+    font-size: clamp(1rem, 2.4vw, 1.7rem);
+    font-weight: 400;
     color: var(--text-secondary);
-    max-width: 500px;
-    line-height: 1.6;
+    line-height: 1.5;
     opacity: 0;
-    animation: fade-in 1s ease 1.4s forwards;
+    transform: translateY(24px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s;
 }
 
-.intro-tagline {
-    font-family: 'Fira Code', monospace;
-    font-size: 1rem;
-    color: var(--text-secondary);
-    opacity: 0;
-    animation: fade-in 1s ease 1.6s forwards;
+.intro-line2.visible {
+    opacity: 1;
+    transform: translateY(0);
 }
 
-@keyframes fade-in {
-    0% {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* AK Circle */
-.intro-ak-circle {
-    position: relative;
-    width: 150px;
-    height: 150px;
-    opacity: 0;
-    animation: scale-in 1s cubic-bezier(0.16, 1, 0.3, 1) 1.5s forwards;
-}
-
-.ak-text {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 3rem;
+.name-highlight {
     font-weight: 800;
-    color: white;
-    border: 3px solid rgba(139, 92, 246, 0.5);
-    position: relative;
-    z-index: 2;
-    animation: pulse-glow 2s ease-in-out infinite;
+    background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 16px rgba(168, 85, 247, 0.7));
 }
 
-@keyframes scale-in {
-    0% {
-        opacity: 0;
-        transform: scale(0);
-    }
-    100% {
-        opacity: 1;
-        transform: scale(1);
-    }
+.role-text {
+    color: rgba(203, 213, 225, 0.75);
+    font-weight: 300;
 }
 
-@keyframes pulse-glow {
-    0%, 100% {
-        box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
-    }
-    50% {
-        box-shadow: 0 0 40px rgba(139, 92, 246, 0.8), 0 0 60px rgba(168, 85, 247, 0.4);
-    }
-}
-
-.circle-glow {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 200px;
-    height: 200px;
-    background: radial-gradient(circle, rgba(139, 92, 246, 0.3) 0%, transparent 70%);
-    border-radius: 50%;
-    z-index: 1;
-    animation: expand-glow 3s ease-in-out infinite;
-}
-
-@keyframes expand-glow {
-    0%, 100% {
-        transform: translate(-50%, -50%) scale(1);
-        opacity: 0.5;
-    }
-    50% {
-        transform: translate(-50%, -50%) scale(1.2);
-        opacity: 0.8;
-    }
-}
-
-/* Enter Button */
-.enter-btn {
-    position: relative;
-    padding: 16px 40px;
-    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-    border: none;
-    border-radius: 50px;
-    color: white;
-    font-family: 'Outfit', sans-serif;
-    font-size: 1.1rem;
-    font-weight: 600;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 12px;
+/* ── Code tag line ── */
+.intro-code-tag {
+    font-family: 'Fira Code', monospace;
+    font-size: clamp(0.7rem, 1.4vw, 1rem);
+    color: rgba(139, 92, 246, 0.7);
+    letter-spacing: 0.04em;
     opacity: 0;
-    animation: fade-in 1s ease 2s forwards;
-    transition: all 0.3s ease;
-    overflow: hidden;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    margin-top: 8px;
 }
 
-.enter-btn::before {
+.intro-code-tag.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ── Horizontal glowing line accent under title ── */
+.intro-line1.visible::after {
     content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-    transition: left 0.5s ease;
-}
-
-.enter-btn:hover::before {
-    left: 100%;
-}
-
-.enter-btn:hover {
-    transform: translateY(-3px) scale(1.05);
-    box-shadow: 0 10px 30px rgba(139, 92, 246, 0.5);
-}
-
-.btn-text {
-    position: relative;
-    z-index: 2;
-}
-
-.btn-arrow {
-    position: relative;
-    z-index: 2;
-    font-size: 1.3rem;
-    transition: transform 0.3s ease;
-}
-
-.enter-btn:hover .btn-arrow {
-    transform: translateX(5px);
-}
-
-/* Loading Bar */
-.loading-bar {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
+    display: block;
     height: 3px;
-    background: rgba(139, 92, 246, 0.2);
-    z-index: 10;
+    width: 60%;
+    margin: 10px auto 0;
+    background: linear-gradient(90deg, transparent, var(--accent-purple), var(--accent-pink), transparent);
+    border-radius: 2px;
+    box-shadow: 0 0 20px var(--accent-violet);
+    animation: line-expand 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
 }
 
-.loading-progress {
-    height: 100%;
-    background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary), var(--accent-cyan));
-    width: 0%;
-    transition: width 3s ease;
+@keyframes line-expand {
+    0%   { width: 0%; opacity: 0; }
+    100% { width: 60%; opacity: 1; }
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-    .intro-title {
-        font-size: 2.5rem;
-    }
-    
-    .intro-subtitle {
-        font-size: 1.8rem;
-    }
-    
-    .intro-ak-circle {
-        width: 120px;
-        height: 120px;
-    }
-    
-    .ak-text {
-        font-size: 2.5rem;
-    }
-    
-    .circle-glow {
-        width: 160px;
-        height: 160px;
-    }
+/* ── Page overlay (curtain that slides in for transition) ── */
+.page-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--bg-primary);
+    z-index: 100;
+    transform: scaleY(0);
+    transform-origin: top center;
+    transition: transform 0.7s cubic-bezier(0.86, 0, 0.07, 1);
+}
+
+.page-overlay.covering {
+    transform: scaleY(1);
+}
+
+/* ── Floating ambient background particles ── */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(1.5px 1.5px at 15% 25%, rgba(139, 92, 246, 0.4) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 75% 18%, rgba(232, 121, 249, 0.35) 0%, transparent 100%),
+        radial-gradient(1px   1px   at 42% 72%, rgba(139, 92, 246, 0.3)  0%, transparent 100%),
+        radial-gradient(2px   2px   at 88% 55%, rgba(168, 85, 247, 0.3)  0%, transparent 100%),
+        radial-gradient(1px   1px   at 60% 88%, rgba(56, 189, 248, 0.2)  0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 30% 90%, rgba(232, 121, 249, 0.25) 0%, transparent 100%),
+        radial-gradient(1px   1px   at 5%  55%, rgba(168, 85, 247, 0.3)  0%, transparent 100%);
+    background-size: 100% 100%;
+    pointer-events: none;
+    z-index: 1;
+    animation: ambient-drift 8s ease-in-out infinite alternate;
+}
+
+@keyframes ambient-drift {
+    0%   { opacity: 0.7; }
+    100% { opacity: 1; }
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+    .intro-line1 { font-size: 1.8rem; }
+    .intro-line2 { font-size: 1rem; }
+    .intro-code-tag { font-size: 0.75rem; }
+    .orb { width: 38px; height: 38px; }
 }
